@@ -2,6 +2,32 @@
 
 Yet another indicator for [Skkeleton][] and [goda-skk.vim][].
 
+> [!IMPORTANT]
+> このリポジトリはアーカイブしました。今後は更新しません。
+>
+> goda-skk.vim を使っている場合は、goda-skk.vim 本体の state popup (`:help goda-skk-state-popup`) を使ってください。v0.19.0 から、このプラグインと同じようにモードごとに色を付けられます。
+>
+> Skkeleton で使っている場合も、今のまま動きます。ただし不具合の修正や新しい Neovim への追従はしません。
+
+goda-skk.vim の state popup で、このプラグインに近い表示にする設定の例です。
+
+```lua
+vim.api.nvim_set_hl(0, "SkkStateHira", { fg = "#ffffff", bg = "#8b3e2f", bold = true })
+vim.api.nvim_set_hl(0, "SkkStateKata", { fg = "#ffffff", bg = "#228b22", bold = true })
+local texts = { hira = "ひら", kata = "カタ", hankata = "半ｶﾀ", zenkaku = "全英", abbrev = "abbr" }
+vim.fn["goda_skk#state_popup#config"] {
+  labels = {
+    latin = "英字",
+    input = texts,
+    ["input:okurinasi"] = texts,
+    ["input:okuriari"] = texts,
+    henkan = texts,
+  },
+  highlights = { hira = "SkkStateHira", kata = "SkkStateKata" },
+}
+vim.fn["goda_skk#state_popup#enable"]()
+```
+
 [Skkeleton]: https://github.com/vim-skk/skkeleton
 
 https://github.com/delphinus/skkeleton_indicator.nvim/assets/1239245/54f51c64-aafc-4615-9e7d-ced5489731c3
